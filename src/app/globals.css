@@ -3,25 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f8fafc;
+  --bg: #fdf7ff;
   --bg-card: #ffffff;
-  --fg: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-soft: #dbeafe;
-  --code-bg: #0f172a;
+  --fg: #26133a;
+  --muted: #785d8c;
+  --border: #f0daf7;
+  --accent: #a21caf;
+  --accent-2: #ec4899;
+  --accent-soft: #fae8ff;
+  --code-bg: #1f102e;
 }
 
 .dark {
-  --bg: #0b1220;
-  --bg-card: #111a2e;
-  --fg: #e2e8f0;
-  --muted: #94a3b8;
-  --border: #1e293b;
-  --accent: #60a5fa;
-  --accent-soft: #1e3a8a;
-  --code-bg: #060b16;
+  --bg: #12091c;
+  --bg-card: #1c102b;
+  --fg: #f7ecff;
+  --muted: #c0a3d4;
+  --border: #37204f;
+  --accent: #e879f9;
+  --accent-2: #f472b6;
+  --accent-soft: #4a144f;
+  --code-bg: #0c0514;
 }
 
 @theme inline {
@@ -31,6 +33,7 @@
   --color-muted: var(--muted);
   --color-line: var(--border);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-sarabun), "Segoe UI", Tahoma, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
@@ -41,7 +44,11 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 30rem at 10% -5%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 65%),
+    radial-gradient(50rem 28rem at 92% 0%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 65%);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
 }
@@ -161,9 +168,9 @@ body {
   color: var(--c-fg);
 }
 .callout-info {
-  --c-border: #93c5fd;
-  --c-bg: color-mix(in srgb, #3b82f6 10%, var(--bg-card));
-  --c-fg: #1d4ed8;
+  --c-border: #f0abfc;
+  --c-bg: color-mix(in srgb, #d946ef 10%, var(--bg-card));
+  --c-fg: #a21caf;
 }
 .callout-tip {
   --c-border: #6ee7b7;
@@ -190,7 +197,7 @@ body {
   --c-bg: color-mix(in srgb, #22c55e 10%, var(--bg-card));
   --c-fg: #15803d;
 }
-.dark .callout-info { --c-fg: #93c5fd; }
+.dark .callout-info { --c-fg: #f0abfc; }
 .dark .callout-tip { --c-fg: #6ee7b7; }
 .dark .callout-warning { --c-fg: #fcd34d; }
 .dark .callout-danger { --c-fg: #fca5a5; }

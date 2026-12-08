@@ -11,10 +11,12 @@ export default function Home() {
     <div className="max-w-5xl mx-auto">
       {/* Hero */}
       <section className="mb-8">
-        <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-accent-soft/50 rounded-full px-3 py-1">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-950/80 dark:to-pink-950/80 border border-line rounded-full px-3 py-1">
           <FileText size={13} /> คู่มือบริการ · ปรับปรุงล่าสุด {SITE.updated}
         </span>
-        <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight">{SITE.name}</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight bg-gradient-to-r from-purple-700 via-fuchsia-600 to-pink-600 dark:from-purple-300 dark:via-fuchsia-300 dark:to-pink-300 bg-clip-text text-transparent">
+          {SITE.name}
+        </h1>
         <p className="text-lg text-muted mt-1">{SITE.org}</p>
         <p className="mt-4 leading-relaxed">{SITE.description}</p>
       </section>
@@ -40,7 +42,7 @@ export default function Home() {
                 <Link
                   key={meta.slug}
                   href={`/service/${meta.slug}/`}
-                  className="group border border-line rounded-2xl bg-card p-5 hover:border-accent/50 transition block"
+                  className="group border border-line rounded-2xl bg-card p-5 hover:border-accent/60 hover:shadow-md hover:shadow-fuchsia-500/10 transition block"
                 >
                   <div className="font-bold text-lg group-hover:text-accent flex items-center justify-between gap-2">
                     {meta.title}
@@ -67,7 +69,7 @@ export default function Home() {
 function Stat({ icon, big, small }: { icon: React.ReactNode; big: string; small: string }) {
   return (
     <div className="border border-line rounded-2xl bg-card p-4">
-      <div className="text-accent mb-1.5">{icon}</div>
+      <div className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-accent-soft/70 text-accent mb-2">{icon}</div>
       <div className="font-bold">{big}</div>
       <div className="text-xs text-muted truncate">{small}</div>
     </div>
